@@ -2,9 +2,9 @@
 
 ## Project Structure
 
-- **manage.py**: Project chalauna ko lagi command-line tool ho; yasle `runserver`, `migrate`, `createsuperuser` jasta commands chalauna madat garchha[cite: 5].
-- **config/settings.py**: Project ko main configuration file ho, jaha installed apps, database, timezone, ra media/static settings rakhinchha[cite: 5].
-- **config/urls.py**: Root URL file ho, jasle incoming request lai kun app ko URL ma pathaune bhanera route garchha[cite: 5, 7].
-- **config/wsgi.py**: Synchronous web server (jasto Gunicorn) sanga Django app connect garna entry point dinchha[cite: 5].
-- **config/asgi.py**: Asynchronous server ya WebSockets ko lagi entry point ho (jasto Uvicorn)[cite: 5].
-- **config/__init__.py**: `config` folder lai Python package banauchha[cite: 5].
+- **manage.py**: Command-line helper used to run Django commands such as `runserver`, `migrate`, and `createsuperuser` while setting the project's settings module.
+- **config/settings.py**: Main configuration file for the project where installed apps, database settings, time zone, and static/media paths are defined.
+- **config/urls.py**: Root URL router that maps incoming paths to views or forwards app-specific routes to each app's `urls.py`.
+- **config/wsgi.py**: Entry point for synchronous WSGI web servers (such as Gunicorn) when deploying the application.
+- **config/asgi.py**: Entry point for asynchronous ASGI servers (such as Uvicorn) handling async requests or WebSockets.
+- **config/__init__.py**: Marks the `config` directory as a Python package.
