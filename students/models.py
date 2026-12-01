@@ -21,5 +21,5 @@ class Student(models.Model):
     joined_at = models.DateTimeField(auto_now_add=True)
     is_active = models.BooleanField(default=True)
 
-    def _str_(self):
+    def __str__(self):
         return f"{self.full_name} ({self.roll_number})"

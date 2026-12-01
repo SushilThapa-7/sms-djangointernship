@@ -14,7 +14,7 @@ class Course(models.Model):
     credit_hours = models.PositiveIntegerField(default=3)
     created_at = models.DateTimeField(auto_now_add=True)
 
-    def _str_(self):
+    def __str__(self):
         return f"{self.code} - {self.title}"
 
 
@@ -51,5 +51,5 @@ class Enrollment(models.Model):
             )
         ]
 
-    def _str_(self):
+    def __str__(self):
         return f"{self.student} -> {self.course} [{self.get_status_display()}]"
