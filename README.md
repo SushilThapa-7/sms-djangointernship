@@ -50,3 +50,59 @@
 
 ### Department Delete (PROTECT) Test
 ![Delete Protected](docs/screenshots/09_delete_protect_test.png)
+
+# Student Management System (SMS) — Week 1
+
+Django-based Student Management System built with modular apps (`departments`, `students`, `courses`), Jazzmin admin customization, relational integrity constraints, and populated test data.
+
+## Tech Stack
+
+- **Backend:** Django
+- **Admin UI:** `django-jazzmin`
+- **Image Field Support:** `Pillow`
+- **Database:** SQLite (`db.sqlite3`)
+
+## Setup & Run Locally
+
+### 1. Create Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+### 2. Activate Virtual Environment (Windows PowerShell)
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Apply Database Migrations
+
+```bash
+python manage.py migrate
+```
+
+### 5. Run Development Server
+
+```bash
+python manage.py runserver
+```
+
+## Project Structure
+
+- `config/` - Project configuration
+- `departments/` - Department management
+- `students/` - Student management
+- `courses/` - Course management
+- `manage.py` - Django command-line utility
+- `requirements.txt` - Project dependencies
+
+## Author
+
+Developed as part of the Week-1 Django Project.
