@@ -106,3 +106,12 @@ python manage.py runserver
 ## Author
 
 Developed as part of the Week-1 Django Project.
+
+## Week 2 Screenshots
+
+![Mobile view](docs/screenshots/10_mobile_375.png)
+![Mobile menu](docs/screenshots/11_mobile_menu.png)
+![Tablet view](docs/screenshots/12_tablet_768.png)
+![Desktop view](docs/screenshots/13_desktop_1280.png)
+![Department validation](docs/screenshots/14_department_validation.png)
+![Student validation](docs/screenshots/15_student_validation.png)

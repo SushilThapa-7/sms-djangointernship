@@ -1,7 +1,8 @@
 from django.urls import path
+from . import views
 
 app_name = "courses"
 
 urlpatterns = [
-    # Views and routes are added in Week 2.
+    path("", views.course_list, name="list"),
 ]
