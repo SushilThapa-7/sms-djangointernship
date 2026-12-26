@@ -104,5 +104,25 @@
             </table>
         </div>
     </div>
+
+    {% if page_obj.has_other_pages %}
+    <nav class="flex flex-wrap gap-2 text-sm">
+        {% if page_obj.has_previous %}
+        <a href="?{{ querystring }}page={{ page_obj.previous_page_number }}" class="rounded border px-3 py-1">Previous</a>
+        {% endif %}
+        {% for num in page_range %}
+            {% if num == paginator.ELLIPSIS %}
+            <span class="px-2 py-1">{{ num }}</span>
+            {% elif num == page_obj.number %}
+            <span class="rounded bg-indigo-600 px-3 py-1 text-white">{{ num }}</span>
+            {% else %}
+            <a href="?{{ querystring }}page={{ num }}" class="rounded border px-3 py-1">{{ num }}</a>
+            {% endif %}
+        {% endfor %}
+        {% if page_obj.has_next %}
+        <a href="?{{ querystring }}page={{ page_obj.next_page_number }}" class="rounded border px-3 py-1">Next</a>
+        {% endif %}
+    </nav>
+    {% endif %}
 </div>
 {% endblock %}

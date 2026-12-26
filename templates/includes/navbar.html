@@ -7,14 +7,16 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                 </svg>
             </button>
-            <a href="{% url 'students:list' %}" class="text-lg font-semibold tracking-wide">
+            <a href="{% url 'dashboard' %}" class="text-lg font-semibold tracking-wide">
                 Student Management System
             </a>
         </div>
-        <div class="hidden items-center gap-4 text-sm sm:flex">
+        <div class="hidden items-center gap-4 text-sm lg:flex">
+            <a href="{% url 'dashboard' %}" class="hover:underline">Dashboard</a>
             <a href="{% url 'students:list' %}" class="hover:underline">Students</a>
             <a href="{% url 'departments:list' %}" class="hover:underline">Departments</a>
             <a href="{% url 'courses:list' %}" class="hover:underline">Courses</a>
+            <a href="{% url 'courses:enrollment_list' %}" class="hover:underline">Enrollments</a>
             <a href="{% url 'admin:index' %}" class="rounded bg-white/10 px-3 py-1 hover:bg-white/20">Admin</a>
         </div>
     </div>

@@ -1,6 +1,7 @@
 from datetime import date
-import email
+
 from django import forms
+
 from departments.models import Department
 from .models import Student
 
@@ -16,6 +17,7 @@ FILE_INPUT = (
 )
 
 CHECKBOX = "h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+
 
 class StudentSearchForm(forms.Form):
     STATUS_CHOICES = [
@@ -55,6 +57,7 @@ class StudentSearchForm(forms.Form):
     def clean_q(self):
         return self.cleaned_data.get("q", "").strip()
 
+
 class StudentForm(forms.ModelForm):
     class Meta:
         model = Student
@@ -79,11 +82,11 @@ class StudentForm(forms.ModelForm):
             "is_active": "Active Student",
         }
 
-        def clean_email(self):
-            email = self.cleaned_data["email"].lower()
-            if Student.objects.filter(email__iexact=email).exclude(pk=self.instance.pk).exists():
-                raise forms.ValidationError("A student with this email already exists.")
-            return email
+    def clean_email(self):
+        email = self.cleaned_data["email"].lower()
+        if Student.objects.filter(email__iexact=email).exclude(pk=self.instance.pk).exists():
+            raise forms.ValidationError("A student with this email already exists.")
+        return email
 
     def clean_roll_number(self):
         roll = self.cleaned_data["roll_number"].strip()
