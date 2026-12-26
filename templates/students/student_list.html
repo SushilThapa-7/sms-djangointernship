@@ -9,7 +9,7 @@
             <p class="text-sm text-slate-500">Total: {{ total_students }} student{{ total_students|pluralize }}</p>
         </div>
         <div>
-            <a href="{% url 'students:create' %}" class="inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
+            <a href="{% url 'students:create' %}" class="inline-flex items-center whitespace-nowrap rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
                 + Add Student
             </a>
         </div>
@@ -17,7 +17,7 @@
 
     <!-- Search Form -->
     <div class="rounded-xl bg-white p-4 shadow-sm border border-slate-200">
-        <form method="get" class="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-4 items-end">
+        <form method="get" class="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-5 items-end">
             <div>
                 <label for="id_q" class="block text-xs font-medium text-slate-500 mb-1">Search</label>
                 {{ form.q }}
@@ -29,6 +29,10 @@
             <div>
                 <label for="id_status" class="block text-xs font-medium text-slate-500 mb-1">Status</label>
                 {{ form.status }}
+            </div>
+            <div>
+                <label for="id_sort" class="block text-xs font-medium text-slate-500 mb-1">Sort by</label>
+                {{ form.sort }}
             </div>
             <div class="flex gap-2">
                 <button type="submit" class="flex-1 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">

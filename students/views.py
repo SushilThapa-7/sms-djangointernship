@@ -22,7 +22,15 @@ def student_list(request):
             is_active = True if status == "active" else False
             students = students.filter(is_active=is_active)
 
-    students = students.order_by("full_name")
+    sort = form.cleaned_data.get("sort") if form.is_bound and form.is_valid() else ""
+    ordering = {
+        "name": "full_name",
+        "-name": "-full_name",
+        "newest": "-joined_at",
+        "oldest": "joined_at",
+        "roll": "roll_number",
+    }
+    students = students.order_by(ordering.get(sort, "full_name"))
     context = {
         "students": students,
         "total_students": students.count(),

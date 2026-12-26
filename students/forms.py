@@ -1,4 +1,5 @@
 from datetime import date
+import email
 from django import forms
 from departments.models import Department
 from .models import Student
@@ -39,10 +40,20 @@ class StudentSearchForm(forms.Form):
         required=False,
         widget=forms.Select(attrs={"class": INPUT}),
     )
+    sort = forms.ChoiceField(
+        choices=[
+            ("name", "Name A–Z"),
+            ("-name", "Name Z–A"),
+            ("newest", "Newest"),
+            ("oldest", "Oldest"),
+            ("roll", "Roll number"),
+        ],
+        required=False,
+        widget=forms.Select(attrs={"class": INPUT}),
+    )
 
     def clean_q(self):
         return self.cleaned_data.get("q", "").strip()
-
 
 class StudentForm(forms.ModelForm):
     class Meta:
@@ -68,8 +79,17 @@ class StudentForm(forms.ModelForm):
             "is_active": "Active Student",
         }
 
-    def clean_email(self):
-        return self.cleaned_data["email"].lower()
+        def clean_email(self):
+            email = self.cleaned_data["email"].lower()
+            if Student.objects.filter(email__iexact=email).exclude(pk=self.instance.pk).exists():
+                raise forms.ValidationError("A student with this email already exists.")
+            return email
+
+    def clean_roll_number(self):
+        roll = self.cleaned_data["roll_number"].strip()
+        if Student.objects.filter(roll_number__iexact=roll).exclude(pk=self.instance.pk).exists():
+            raise forms.ValidationError("A student with this roll number already exists.")
+        return roll
 
     def clean_date_of_birth(self):
         dob = self.cleaned_data["date_of_birth"]
