@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.shortcuts import render, get_object_or_404, redirect
 from django.db.models import Q
 from .models import Student
@@ -68,3 +69,15 @@ def student_update(request, pk):
         form = StudentForm(instance=student)
     context = {"form": form, "student": student, "title": "Edit Student"}
     return render(request, "students/student_form.html", context)
+def student_delete(request, pk):
+    student = get_object_or_404(Student, pk=pk)
+    if request.method == "POST":
+        name = student.full_name
+        student.delete()
+        messages.success(request, f'Student "{name}" and their enrollments were deleted.')
+        return redirect("students:list")
+    return render(
+        request,
+        "students/student_confirm_delete.html",
+        {"student": student, "enrollment_count": student.enrollments.count()},
+    )

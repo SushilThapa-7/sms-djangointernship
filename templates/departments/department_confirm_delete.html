@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Delete Department{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h1 class="text-xl font-bold text-slate-900">Delete {{ department.name }}?</h1>
+    <p class="mt-2 text-sm text-slate-600">
+        It has {{ student_count }} student{{ student_count|pluralize }} and {{ course_count }} course{{ course_count|pluralize }}.
+        A department with students cannot be deleted. Deleting one also deletes its courses and their enrollments.
+    </p>
+    <form method="post" class="mt-6 flex gap-3">
+        {% csrf_token %}
+        <button type="submit" class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white">Yes, delete</button>
+        <a href="{% url 'departments:detail' department.pk %}" class="rounded-lg border border-slate-300 px-4 py-2 text-sm">Cancel</a>
+    </form>
+</div>
+{% endblock %}

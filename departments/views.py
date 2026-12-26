@@ -1,41 +1,83 @@
-from django.shortcuts import render, redirect
-from django.db.models import Count
+from django.contrib import messages
+from django.db.models import Count, ProtectedError
+from django.shortcuts import get_object_or_404, redirect, render
+
+from .forms import DepartmentForm
 from .models import Department
 
+
 def department_list(request):
-    # One optimized query with Count
-    departments = Department.objects.annotate(
-        student_count=Count("students", distinct=True),
-        course_count=Count("courses", distinct=True)
-    ).order_by("name")
+    departments = (
+        Department.objects.annotate(
+            student_count=Count("students", distinct=True),
+            course_count=Count("courses", distinct=True),
+        )
+        .order_by("name", "id")
+    )
     return render(request, "departments/department_list.html", {"departments": departments})
 
+
+def department_detail(request, pk):
+    department = get_object_or_404(Department, pk=pk)
+    students = department.students.order_by("full_name", "id")
+    courses = department.courses.annotate(enrollment_count=Count("enrollments")).order_by("code", "id")
+    return render(
+        request,
+        "departments/department_detail.html",
+        {"department": department, "students": students, "courses": courses},
+    )
+
+
 def department_create(request):
-    errors = {}
-    values = {}
     if request.method == "POST":
-        name = request.POST.get("name", "").strip()
-        code = request.POST.get("code", "").strip()
-        description = request.POST.get("description", "").strip()
+        form = DepartmentForm(request.POST)
+        if form.is_valid():
+            dept = form.save()
+            messages.success(request, f'Department "{dept.name}" was created.')
+            return redirect("departments:detail", pk=dept.pk)
+    else:
+        form = DepartmentForm()
+    return render(request, "departments/department_form.html", {"form": form, "title": "Add Department"})
 
-        values = {"name": name, "code": code, "description": description}
 
-        if not name:
-            errors["name"] = "Department name is required."
-        elif len(name) > 100:
-            errors["name"] = "Name cannot exceed 100 characters."
-        elif Department.objects.filter(name__iexact=name).exists():
-            errors["name"] = "A department with this name already exists."
+def department_update(request, pk):
+    department = get_object_or_404(Department, pk=pk)
+    if request.method == "POST":
+        form = DepartmentForm(request.POST, instance=department)
+        if form.is_valid():
+            dept = form.save()
+            messages.success(request, f'Department "{dept.name}" was updated.')
+            return redirect("departments:detail", pk=dept.pk)
+    else:
+        form = DepartmentForm(instance=department)
+    return render(
+        request,
+        "departments/department_form.html",
+        {"form": form, "department": department, "title": "Edit Department"},
+    )
 
-        if not code:
-            errors["code"] = "Department code is required."
-        elif len(code) > 20:
-            errors["code"] = "Code cannot exceed 20 characters."
-        elif Department.objects.filter(code__iexact=code).exists():
-            errors["code"] = "A department with this code already exists."
 
-        if not errors:
-            Department.objects.create(name=name, code=code, description=description)
-            return redirect("departments:list")
+def department_delete(request, pk):
+    department = get_object_or_404(Department, pk=pk)
+    if request.method == "POST":
+        try:
+            name = department.name
+            department.delete()
+        except ProtectedError:
+            messages.error(
+                request,
+                f'Cannot delete "{department.name}": students are still assigned to it.',
+            )
+            return redirect("departments:detail", pk=department.pk)
+        messages.success(request, f'Department "{name}" was deleted.')
+        return redirect("departments:list")
 
-    return render(request, "departments/department_form.html", {"errors": errors, "values": values})
+    return render(
+        request,
+        "departments/department_confirm_delete.html",
+        {
+            "department": department,
+            "student_count": department.students.count(),
+            "course_count": department.courses.count(),
+        },
+    )
