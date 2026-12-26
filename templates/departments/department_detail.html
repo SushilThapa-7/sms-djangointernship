@@ -13,26 +13,37 @@
         </div>
     </div>
 
-    <div class="rounded-xl border border-slate-200 bg-white p-4">
-        <h2 class="font-semibold">Students</h2>
-        <ul class="mt-2 text-sm">
+    <h2 class="font-semibold">Students</h2>
+    <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <table class="min-w-full text-left text-sm">
+            <tr><th class="p-3">Name</th><th class="p-3">Roll number</th><th class="p-3">Email</th></tr>
             {% for student in students %}
-            <li><a href="{% url 'students:detail' student.pk %}">{{ student.full_name }}</a></li>
+            <tr class="border-t">
+                <td class="p-3"><a href="{% url 'students:detail' student.pk %}" class="text-indigo-600">{{ student.full_name }}</a></td>
+                <td class="p-3">{{ student.roll_number }}</td>
+                <td class="p-3">{{ student.email }}</td>
+            </tr>
             {% empty %}
-            <li>No students.</li>
+            <tr><td colspan="3" class="p-3">No students.</td></tr>
             {% endfor %}
-        </ul>
+        </table>
     </div>
 
-    <div class="rounded-xl border border-slate-200 bg-white p-4">
-        <h2 class="font-semibold">Courses</h2>
-        <ul class="mt-2 text-sm">
+    <h2 class="font-semibold">Courses</h2>
+    <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <table class="min-w-full text-left text-sm">
+            <tr><th class="p-3">Code</th><th class="p-3">Title</th><th class="p-3">Credits</th><th class="p-3">Enrolled</th></tr>
             {% for course in courses %}
-            <li>{{ course.code }} - {{ course.title }} ({{ course.enrollment_count }} enrolled)</li>
+            <tr class="border-t">
+                <td class="p-3">{{ course.code }}</td>
+                <td class="p-3"><a href="{% url 'courses:detail' course.pk %}" class="text-indigo-600">{{ course.title }}</a></td>
+                <td class="p-3">{{ course.credit_hours }}</td>
+                <td class="p-3">{{ course.enrollment_count }}</td>
+            </tr>
             {% empty %}
-            <li>No courses.</li>
+            <tr><td colspan="4" class="p-3">No courses.</td></tr>
             {% endfor %}
-        </ul>
+        </table>
     </div>
 </div>
 {% endblock %}
